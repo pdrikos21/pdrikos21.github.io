@@ -1,18 +1,30 @@
 {
   "name": "Panagiotis Drikos",
   "bio": "Software Engineer",
-  "photo": "",
+  "photo": "assets/photo-1798488313070.jpg",
   "sections": [
     {
       "type": "links",
       "title": "",
       "visible": true,
       "links": [
-        { "label": "GitHub", "url": "https://github.com/pdrikos21", "note": "pdrikos21" },
-        { "label": "LinkedIn", "url": "", "note": "Panagiotis Drikos" },
-        { "label": "Email", "url": "mailto:panagiotisdrikos@gmail.com", "note": "panagiotisdrikos@gmail.com" }
+        {
+          "label": "GitHub",
+          "url": "https://github.com/pdrikos21",
+          "note": "pdrikos21"
+        },
+        {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/in/panagiotis-drikos-132b76391/",
+          "note": "Panagiotis Drikos"
+        },
+        {
+          "label": "Email",
+          "url": "mailto:panagiotisdrikos@gmail.com",
+          "note": "panagiotisdrikos@gmail.com"
+        }
       ]
     }
   ],
-  "updated": ""
+  "updated": "2026-12-28T20:05:13.069Z"
 }
