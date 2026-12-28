@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Διαχείριση σελίδας</title>
+  <meta name="robots" content="noindex">
+  <!-- Only our own files run here, and data can go only to this site and to the GitHub API. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="../favicon.svg?v=3" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css?v=3">
+  <link rel="stylesheet" href="admin.css?v=3">
+  <script type="module" src="admin.js?v=3"></script>
+</head>
+<body>
+  <!-- Step 1: sign in with a GitHub key. -->
+  <main id="login" class="login" hidden>
+    <h1>Διαχείριση σελίδας</h1>
+    <p>Η σύνδεση γίνεται με ένα προσωπικό κλειδί (token) του GitHub, που έχει πρόσβαση μόνο στο repo αυτής της σελίδας.</p>
+    <ol>
+      <li><a id="token-link" target="_blank" rel="noopener noreferrer">Ανοίξτε τη φόρμα του GitHub</a>. Τα περισσότερα πεδία είναι ήδη συμπληρωμένα.</li>
+      <li>Στο «Repository access» επιλέξτε «Only select repositories» και μετά το <strong id="repo-name"></strong>.</li>
+      <li>Στα «Permissions» βεβαιωθείτε ότι το «Contents» είναι «Read and write».</li>
+      <li>Πατήστε «Generate token», αντιγράψτε το κλειδί και επικολλήστε το εδώ.</li>
+    </ol>
+    <form id="login-form">
+      <label class="field">Κλειδί GitHub
+        <input id="token" type="password" autocomplete="current-password" spellcheck="false" placeholder="github_pat_…" required>
+      </label>
+      <label class="check"><input id="remember" type="checkbox"> Να με θυμάται αυτός ο υπολογιστής</label>
+      <button class="primary">Σύνδεση</button>
+      <p id="login-status" class="status" role="status"></p>
+    </form>
+  </main>
+
+  <!-- Step 2: the editor. -->
+  <div id="editor" hidden>
+    <header class="bar">
+      <h1>Διαχείριση σελίδας</h1>
+      <p id="status" class="status" role="status"></p>
+      <div class="actions">
+        <a href="../" target="_blank">Άνοιγμα σελίδας</a>
+        <button id="logout" type="button">Αποσύνδεση</button>
+        <button id="discard" type="button">Αναίρεση αλλαγών</button>
+        <button id="publish" type="button" class="primary">Δημοσίευση</button>
+      </div>
+    </header>
+
+    <div class="columns">
+      <main class="forms">
+        <section class="panel">
+          <h2>Φωτογραφία</h2>
+          <div class="photo-tool">
+            <canvas id="crop" width="512" height="512" hidden aria-label="Κάδρο φωτογραφίας. Σύρετε για να τη μετακινήσετε."></canvas>
+            <img id="current-photo" alt="Η τωρινή φωτογραφία" hidden>
+            <p id="no-photo">Δεν υπάρχει φωτογραφία.</p>
+            <div>
+              <label id="zoom-field" class="field" hidden>Μεγέθυνση (σύρετε την εικόνα για να αλλάξετε το κάδρο)
+                <input id="zoom" type="range" min="1" max="4" step="0.01" value="1">
+              </label>
+              <div class="actions">
+                <button id="pick-photo" type="button">Επιλογή φωτογραφίας</button>
+                <button id="remove-photo" type="button">Αφαίρεση φωτογραφίας</button>
+              </div>
+              <p id="photo-status" class="status" role="status"></p>
+            </div>
+          </div>
+          <input id="photo-file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+        </section>
+
+        <section class="panel">
+          <h2>Στοιχεία</h2>
+          <label class="field">Όνομα <input id="name" maxlength="80"></label>
+          <label class="field">Περιγραφή <textarea id="bio" rows="2" maxlength="400"></textarea></label>
+        </section>
+
+        <div id="sections"></div>
+
+        <div class="actions">
+          <button id="add-links" type="button">Προσθήκη section με συνδέσμους</button>
+          <button id="add-text" type="button">Προσθήκη section με κείμενο</button>
+        </div>
+      </main>
+
+      <aside class="preview">
+        <h2>Προεπισκόπηση</h2>
+        <div id="preview" class="page"></div>
+      </aside>
+    </div>
+  </div>
+</body>
+</html>
